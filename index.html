@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1018">
+  <meta name="description" content="أداة محلية لتنسيق عناوين البروكسي التي تدخلها إلى قائمة جاهزة.">
+  <title>ProxyLab | مولّد قوائم البروكسي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="ProxyLab الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>Proxy<span>Lab</span></strong><small>أدوات الشبكات</small></span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل"><a href="#generator">المولّد</a><a href="#steps">طريقة الاستخدام</a><a href="#faq">الأسئلة</a></nav>
+      <a class="nav-pill" href="#generator"><span class="pulse-dot"></span> أداة محلية</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> تنسيق سريع — بدون تسجيل</div>
+          <h1>قائمتك من البروكسيات،<br><span>مرتّبة بثواني.</span></h1>
+          <p>أدخل عناوين البروكسي التي تملكها، واختر البروتوكول. نحولها إلى قائمة جاهزة للنسخ أو التنزيل — مباشرة في متصفحك.</p>
+          <a class="button button-main" href="#generator">ابدأ الآن <span aria-hidden="true">↓</span></a>
+          <div class="privacy-line"><span aria-hidden="true">◈</span> لا تُرفع المدخلات إلى خادم</div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="terminal-card">
+            <div class="terminal-head"><span class="terminal-lights"><i></i><i></i><i></i></span><span>proxy_list.txt</span><span class="terminal-lock">⌁</span></div>
+            <div class="terminal-body"><div><b>01</b><span class="proto">http://</span><span>proxy.example.com</span><em>:8080</em></div><div><b>02</b><span class="proto">socks5://</span><span>192.0.2.25</span><em>:1080</em></div><div><b>03</b><span class="proto">http://</span><span>proxy.demo.net</span><em>:3128</em></div></div>
+            <div class="terminal-status"><span class="status-ok">✓</span> القائمة جاهزة <span>3 عناصر</span></div>
+          </div>
+          <div class="float-chip chip-top">✦ <span>نظّم قائمتك</span></div><div class="float-chip chip-bottom">↗ <span>نسخ أو تنزيل</span></div>
+          <div class="hero-spark spark-one">✧</div><div class="hero-spark spark-two">·</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="generator-section" id="generator">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow"><span class="eyebrow-line"></span> مولّد القوائم</div><h2>أدخل عناوينك، والباقي علينا</h2><p>كل سطر عنوان واحد بصيغة <code>host:port</code>. نضيف البروتوكول ونزيل التكرار.</p></div>
+        <div class="generator-grid">
+          <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="panel-heading"><div class="panel-step">01</div><div><h3 id="input-title">مصدر البروكسيات</h3><p>أدخل العناوين المتاحة لديك</p></div><span class="panel-icon">⌘</span></div>
+            <label class="textarea-label" for="proxy-input">العناوين <span>سطر لكل بروكسي</span></label>
+            <textarea id="proxy-input" spellcheck="false" autocomplete="off" placeholder="proxy.example.com:8080&#10;192.0.2.25:1080&#10;proxy.demo.net:3128"></textarea>
+            <div class="input-meta"><span id="line-count">0 سطر</span><span>الصيغة: host:port</span></div>
+            <label class="select-label" for="protocol">البروتوكول</label>
+            <div class="select-wrap"><select id="protocol"><option value="http">HTTP</option><option value="https">HTTPS</option><option value="socks5">SOCKS5</option><option value="socks5h">SOCKS5H</option></select><span aria-hidden="true">⌄</span></div>
+            <div class="input-actions"><button class="button button-main generate-button" id="generate-button" type="button">إنشاء القائمة <span aria-hidden="true">↙</span></button><button class="button button-ghost" id="sample-button" type="button">جرّب مثالًا</button><button class="text-button" id="clear-button" type="button">مسح الكل</button></div>
+            <p class="input-footnote"><span>ⓘ</span> أدخل فقط خوادم بروكسي تملكها أو لديك إذن باستخدامها.</p>
+          </section>
+
+          <section class="panel output-panel" aria-labelledby="output-title">
+            <div class="panel-heading"><div class="panel-step step-output">02</div><div><h3 id="output-title">القائمة الناتجة</h3><p>جاهزة للنسخ أو التنزيل</p></div><span class="output-indicator"><i></i> جاهز</span></div>
+            <div class="stats-row"><div><strong id="valid-count">0</strong><span>صالح</span></div><div><strong id="duplicate-count">0</strong><span>مكرر</span></div><div><strong id="invalid-count">0</strong><span>غير صالح</span></div></div>
+            <label class="textarea-label" for="proxy-output">النتيجة <span id="output-protocol">HTTP</span></label>
+            <textarea id="proxy-output" spellcheck="false" readonly placeholder="ستظهر القائمة هنا بعد الضغط على «إنشاء القائمة»"></textarea>
+            <div class="output-message" id="output-message" role="status" aria-live="polite">بانتظار العناوين التي تدخلها.</div>
+            <div class="output-actions"><button class="button button-main" id="copy-button" type="button" disabled>نسخ القائمة <span aria-hidden="true">▣</span></button><button class="button button-ghost" id="download-button" type="button" disabled>تنزيل TXT <span aria-hidden="true">↓</span></button></div>
+            <div class="privacy-card"><span>◈</span><p><strong>مدخلاتك تبقى عندك</strong><br>التنسيق يتم محليًا في الصفحة، ولا يتم الاتصال بخوادم بروكسي.</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="steps"><div class="container"><div class="section-heading"><div class="eyebrow"><span class="eyebrow-line"></span> سهل وبسيط</div><h2>كيف تستخدم الأداة؟</h2></div><div class="steps-grid"><article><span>01</span><div class="step-symbol">⌨</div><h3>الصق العناوين</h3><p>أضف عنوانًا واحدًا في كل سطر بصيغة host:port.</p></article><article><span>02</span><div class="step-symbol purple-symbol">⛭</div><h3>اختر البروتوكول</h3><p>حدد نوع الاتصال الذي تريد إضافته إلى كل عنوان.</p></article><article><span>03</span><div class="step-symbol green-symbol">✓</div><h3>انسخ أو نزّل</h3><p>راجع الصالح والمكرر، ثم انسخ القائمة أو احفظها TXT.</p></article></div></div></section>
+
+    <section class="faq-section" id="faq"><div class="container faq-layout"><div class="faq-intro"><div class="eyebrow"><span class="eyebrow-line"></span> أسئلة شائعة</div><h2>توضيح قبل الاستخدام</h2><p>هذه أداة تنسيق للقوائم التي تقدمها أنت.</p></div><div class="faq-list"><details><summary>هل الأداة توفر بروكسيات جاهزة؟<span>+</span></summary><p>لا. الأداة لا تبحث عن بروكسيات عامة ولا تنشئ خوادم أو عناوين قابلة للاتصال؛ هي فقط تنسق العناوين التي تدخلها.</p></details><details><summary>ما الصيغ المقبولة؟<span>+</span></summary><p>اكتب مضيفًا ومنفذًا في كل سطر، مثل proxy.example.com:8080 أو 192.0.2.25:1080. استخدم الأقواس لعناوين IPv6 مثل [2001:db8::1]:8080.</p></details><details><summary>هل تحفظون العناوين التي أدخلها؟<span>+</span></summary><p>لا. المعالجة تتم داخل متصفحك ولا تُرسل القائمة إلى خادم.</p></details></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong>Proxy<span>Lab</span></strong><small>أدوات الشبكات</small></span></a><p>أداة محلية لتنسيق قوائم البروكسي.</p><span>© 2026</span></div></footer>
+</body>
+</html>
